@@ -1,0 +1,43 @@
+# Neural Network Training Workload Configuration
+# This configures the autoresearch framework for LLM pretraining
+
+workload:
+  type: "TrainingWorkload"
+  module: "workloads.training_workload"
+  description: "GPT pretraining on fineweb-edu dataset"
+
+execution:
+  time_budget: 300  # 5 minutes of wall-clock training time
+  device: "cuda"
+
+evaluation:
+  primary_metric: "val_bpb"  # validation bits per byte
+  optimization: "minimize"   # lower is better
+  secondary_metrics:
+    - "memory_gb"
+    - "mfu_percent"
+    - "training_seconds"
+  constraints:
+    memory_gb: 50.0  # soft constraint on memory usage
+
+workload_params:
+  # Model architecture
+  depth: 8  # number of transformer layers
+  aspect_ratio: 64  # model_dim = depth * aspect_ratio
+  head_dim: 128  # target head dimension for attention
+  window_pattern: "SSSL"  # sliding window pattern: L=full, S=half context
+
+  # Optimization
+  total_batch_size: 524288  # 2^19 tokens per optimizer step
+  device_batch_size: 128  # per-device batch size (reduce if OOM)
+  embedding_lr: 0.6  # learning rate for token embeddings (Adam)
+  unembedding_lr: 0.004  # learning rate for lm_head (Adam)
+  matrix_lr: 0.04  # learning rate for matrix parameters (Muon)
+  scalar_lr: 0.5  # learning rate for per-layer scalars (Adam)
+  weight_decay: 0.2  # cautious weight decay for Muon
+  adam_betas: [0.8, 0.95]  # Adam beta1, beta2
+
+  # Learning rate schedule
+  warmup_ratio: 0.0  # fraction of time budget for LR warmup
+  warmdown_ratio: 0.5  # fraction of time budget for LR warmdown
+  final_lr_frac: 0.0  # final LR as fraction of initial

@@ -1,0 +1,48 @@
+# Autoresearch Workload Configuration Template
+#
+# Copy this file and customize it for your specific workload.
+# See existing configs/ for examples.
+
+workload:
+  # Name of your WorkloadExecutor subclass
+  type: "YourWorkloadClassName"
+
+  # Python module path where your workload is defined
+  module: "workloads.your_module"
+
+  # Brief description of what this workload does
+  description: "Your workload description"
+
+execution:
+  # Maximum execution time in seconds
+  time_budget: 300
+
+  # Execution device: "cuda", "cpu", "mps", etc.
+  device: "cuda"
+
+evaluation:
+  # Name of the primary metric to optimize
+  # This metric must be returned by your workload's finalize() method
+  primary_metric: "your_metric_name"
+
+  # Optimization direction: "minimize" or "maximize"
+  optimization: "minimize"
+
+  # Optional: Additional metrics to track (but not optimize)
+  secondary_metrics:
+    - "metric2"
+    - "metric3"
+
+  # Optional: Hard constraints (experiments violating these are rejected)
+  constraints:
+    memory_gb: 50.0  # Example: reject if memory usage > 50GB
+
+# Custom parameters specific to your workload
+# These are passed to your WorkloadExecutor.setup() method
+workload_params:
+  # Add any parameters your workload needs
+  param1: "value1"
+  param2: 42
+  param3: [1, 2, 3]
+  param4:
+    nested: "value"

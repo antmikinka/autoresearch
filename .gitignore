@@ -1,23 +1,13 @@
-# Python-generated files
+*.pyc
 __pycache__/
-*.py[oc]
-build/
+.pytest_cache/
+*.egg-info/
 dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-worktrees/
-results/
-queue/
-
-# Agent prompt files (generated per-session by launchers)
-CLAUDE.md
-AGENTS.md
-
-# Experimental code/artifacts
-dev/
-
-# Results file
+build/
+*.sqlite3
+chroma_data/
+.claude/
 results.tsv
+run.log
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+# Algorithm Optimization Workload Configuration
+# Example showing how to use autoresearch for algorithm performance tuning
+
+workload:
+  type: "AlgorithmOptimizationWorkload"
+  module: "workloads.examples.algorithm_optimization"
+  description: "Optimize sorting algorithm implementation"
+
+execution:
+  time_budget: 60  # 1 minute
+  device: "cpu"  # CPU workload
+
+evaluation:
+  primary_metric: "avg_time_ms"
+  optimization: "minimize"  # Want faster sorting
+  secondary_metrics:
+    - "avg_comparisons"
+    - "trials_completed"
+
+workload_params:
+  array_size: 10000  # Size of arrays to sort
+  num_trials: 100  # Number of trials to average over
+  sort_implementation: "quicksort"  # Try: quicksort, mergesort, heapsort
